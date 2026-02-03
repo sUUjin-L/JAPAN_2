@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>일본어 단어 퀴즈 | 日本語クイズ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <main class="app">
+    <header class="header">
+      <h1 class="title">
+        <span class="title-ja">日本語</span>
+        <span class="title-ko">단어 퀴즈</span>
+      </h1>
+      <p class="subtitle">일본어 단어를 맞춰 보세요</p>
+      <div class="score-bar" id="scoreBar">
+        <span class="score-label">점수</span>
+        <span class="score-value" id="scoreValue">0</span>
+        <span class="score-divider">/</span>
+        <span class="score-total" id="scoreTotal">0</span>
+      </div>
+    </header>
+
+    <section class="quiz-section" id="quizSection">
+      <div class="quiz-card" id="quizCard">
+        <p class="quiz-prompt" id="quizPrompt">퀴즈를 시작하려면 아래 버튼을 누르세요.</p>
+        <p class="quiz-word" id="quizWord"></p>
+        <p class="quiz-reading" id="quizReading"></p>
+
+        <div class="choices" id="choices"></div>
+
+        <div class="feedback" id="feedback">
+          <span class="feedback-text" id="feedbackText"></span>
+          <button class="btn btn-next" id="nextBtn" style="display: none;">다음 →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button class="btn btn-primary" id="startBtn">퀴즈 시작</button>
+      <div class="mode-toggle">
+        <button class="btn btn-mode active" id="modeJaToKo" data-mode="ja-to-ko">일본어 → 한국어</button>
+        <button class="btn btn-mode" id="modeKoToJa" data-mode="ko-to-ja">한국어 → 일본어</button>
+      </div>
+      <button type="button" class="btn btn-contact" id="contactBtn">일본인 친구를 만나고 싶으면 누르세요</button>
+    </footer>
+  </main>
+
+  <!-- 연락처 모달 -->
+  <div class="contact-overlay" id="contactOverlay">
+    <div class="contact-modal">
+      <button type="button" class="contact-close" id="contactClose" aria-label="닫기">&times;</button>
+      <h2 class="contact-title">연락처 남기기</h2>
+      <p class="contact-desc">일본인 친구 매칭을 위해 아래 정보를 입력해 주세요.</p>
+      <form class="contact-form" id="contactForm">
+        <label class="contact-label" for="contactName">이름</label>
+        <input type="text" id="contactName" name="name" class="contact-input" required placeholder="이름을 입력하세요">
+        <label class="contact-label" for="contactPhone">전화번호</label>
+        <input type="tel" id="contactPhone" name="phone" class="contact-input" required placeholder="010-0000-0000">
+        <label class="contact-label" for="contactEmail">이메일</label>
+        <input type="email" id="contactEmail" name="email" class="contact-input" required placeholder="example@email.com">
+        <p class="contact-status" id="contactStatus"></p>
+        <button type="submit" class="btn btn-primary" id="contactSubmit">제출하기</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card">
+      <h2 class="result-title">퀴즈 완료!</h2>
+      <p class="result-score" id="resultScore"></p>
+      <p class="result-message" id="resultMessage"></p>
+      <button class="btn btn-primary" id="retryBtn">다시 하기</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+:root {
+  --netflix-black: #141414;
+  --netflix-dark: #181818;
+  --netflix-card: #2f2f2f;
+  --netflix-gray: #808080;
+  --netflix-light: #e5e5e5;
+  --netflix-red: #e50914;
+  --netflix-red-hover: #f40612;
+  --success: #46d369;
+  --error: #e50914;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --radius: 4px;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ja: 'Noto Sans JP', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--netflix-black);
+  color: var(--netflix-light);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(229, 9, 20, 0.15) 0%, transparent 50%),
+    var(--netflix-black);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Header - Netflix style nav feel */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.title-ja {
+  font-family: var(--font-ja);
+  color: var(--netflix-red);
+}
+
+.title-ko {
+  color: #fff;
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--netflix-gray);
+}
+
+.score-bar {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--netflix-gray);
+}
+
+.score-value {
+  font-weight: 700;
+  color: var(--netflix-red);
+}
+
+/* Quiz card - dark card */
+.quiz-section {
+  background: var(--netflix-dark);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px var(--shadow);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.quiz-card {
+  min-height: 200px;
+}
+
+.quiz-prompt {
+  font-size: 0.9rem;
+  color: var(--netflix-gray);
+  margin-bottom: 0.75rem;
+}
+
+.quiz-word {
+  font-family: var(--font-ja);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  text-align: center;
+  margin: 1rem 0 0.25rem;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.quiz-reading {
+  font-size: 0.95rem;
+  color: var(--netflix-gray);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Choices - Netflix button style */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.choice-btn {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  background: var(--netflix-card);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: #3f3f3f;
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.01);
+}
+
+.choice-btn:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.choice-btn.correct {
+  background: rgba(70, 211, 105, 0.2);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.choice-btn.wrong {
+  background: rgba(229, 9, 20, 0.2);
+  border-color: var(--error);
+  color: #ff6b6b;
+}
+
+/* Feedback */
+.feedback {
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.feedback-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.feedback-text.correct {
+  color: var(--success);
+}
+
+.feedback-text.wrong {
+  color: var(--error);
+}
+
+/* Buttons - Netflix red CTA */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--netflix-red);
+  color: #fff;
+  width: 100%;
+  padding: 1rem 1.5rem;
+}
+
+.btn-primary:hover {
+  background: var(--netflix-red-hover);
+  transform: scale(1.02);
+}
+
+.btn-next {
+  background: #fff;
+  color: var(--netflix-black);
+}
+
+.btn-next:hover {
+  background: var(--netflix-light);
+}
+
+.btn-mode {
+  background: transparent;
+  color: var(--netflix-gray);
+  border: 1px solid var(--netflix-gray);
+  flex: 1;
+}
+
+.btn-mode:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn-mode.active {
+  background: var(--netflix-red);
+  color: #fff;
+  border-color: var(--netflix-red);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* 연락 버튼 */
+.btn-contact {
+  width: 100%;
+  background: transparent;
+  color: var(--netflix-light);
+  border: 1px solid var(--netflix-gray);
+  margin-top: 0.5rem;
+}
+
+.btn-contact:hover {
+  border-color: var(--netflix-red);
+  color: var(--netflix-red);
+}
+
+/* 연락처 모달 */
+.contact-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 15;
+}
+
+.contact-overlay.visible {
+  display: flex;
+}
+
+.contact-modal {
+  background: var(--netflix-dark);
+  border-radius: var(--radius);
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 40px var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.contact-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--netflix-gray);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.contact-close:hover {
+  color: #fff;
+}
+
+.contact-title {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.contact-desc {
+  font-size: 0.9rem;
+  color: var(--netflix-gray);
+  margin-bottom: 1.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--netflix-light);
+}
+
+.contact-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  background: var(--netflix-card);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius);
+  color: #fff;
+  transition: border-color 0.2s;
+}
+
+.contact-input::placeholder {
+  color: var(--netflix-gray);
+}
+
+.contact-input:focus {
+  outline: none;
+  border-color: var(--netflix-red);
+}
+
+.contact-status {
+  font-size: 0.9rem;
+  min-height: 1.25rem;
+}
+
+.contact-status.success {
+  color: var(--success);
+}
+
+.contact-status.error {
+  color: var(--error);
+}
+
+/* Result overlay - dark modal */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 10;
+}
+
+.result-overlay.visible {
+  display: flex;
+}
+
+.result-card {
+  background: var(--netflix-dark);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 8px 40px var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.result-score {
+  font-family: var(--font-ja);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--netflix-red);
+  margin-bottom: 0.5rem;
+}
+
+.result-message {
+  color: var(--netflix-gray);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+#retryBtn {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .quiz-section {
+    padding: 1.5rem;
+  }
+
+  .mode-toggle {
+    flex-direction: column;
+  }
+}
